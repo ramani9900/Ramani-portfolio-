@@ -1,0 +1,164 @@
+:root{
+  --bg:#07111f;
+  --surface:#0d1a2b;
+  --surface-2:#11233a;
+  --text:#eef6ff;
+  --muted:#9cafc4;
+  --line:rgba(255,255,255,.10);
+  --accent:#5eead4;
+  --accent-2:#60a5fa;
+  --white:#fff;
+  --radius:22px;
+  --max:1160px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Inter,system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+.container{width:min(var(--max),calc(100% - 40px));margin:auto}
+.site-header{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  background:rgba(7,17,31,.78);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line)
+}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+.brand{font:700 26px "Space Grotesk",sans-serif;letter-spacing:-1px}
+.brand span{color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:30px;font-size:14px;color:var(--muted)}
+.nav-links a{transition:.2s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{padding:10px 17px;border:1px solid rgba(94,234,212,.35);border-radius:999px;color:var(--accent)!important}
+.menu-toggle{display:none;background:none;border:0;color:var(--text);font-size:25px}
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;padding:120px 0 70px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}
+.eyebrow,.section-kicker{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase}
+.hero h1,h2{font-family:"Space Grotesk",sans-serif;letter-spacing:-2.5px;line-height:1.05}
+.hero h1{font-size:clamp(42px,6vw,76px);margin:18px 0 24px;max-width:800px}
+.hero h1 span,h2 span{color:var(--accent)}
+.hero-text{max-width:650px;color:var(--muted);font-size:17px}
+.hero-actions{display:flex;gap:14px;margin:32px 0 24px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:12px;font-weight:700;font-size:14px;border:1px solid transparent;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--accent);color:#06201d}
+.btn-secondary{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.03)}
+.quick-links{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+.quick-links a:hover{color:var(--accent)}
+.hero-card{height:470px;display:grid;place-items:center;position:relative}
+.profile-orbit{width:340px;height:340px;border:1px solid rgba(94,234,212,.18);border-radius:50%;position:absolute}
+.profile-orbit:before,.profile-orbit:after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(96,165,250,.15)}
+.profile-orbit:before{inset:35px}.profile-orbit:after{inset:75px}
+.profile-card{
+  width:min(340px,90%);padding:34px;border-radius:28px;
+  background:linear-gradient(145deg,rgba(17,35,58,.95),rgba(13,26,43,.9));
+  border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.35);
+  position:relative;z-index:2
+}
+.avatar{width:74px;height:74px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#06131d;font:800 25px "Space Grotesk";margin-bottom:26px}
+.card-label{font-size:10px;color:var(--muted);letter-spacing:1.5px;font-weight:700}
+.profile-card h3{font:700 25px "Space Grotesk";margin:7px 0}
+.profile-card>p:not(.card-label){color:var(--muted);font-size:13px}
+.status{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.status i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;box-shadow:0 0 14px var(--accent)}
+.floating-chip{position:absolute;z-index:3;padding:8px 13px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);font-size:11px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.chip-a{top:70px;left:5%}.chip-b{right:3%;top:150px}.chip-c{bottom:75px;left:10%}
+.hero-glow{position:absolute;border-radius:50%;filter:blur(100px);opacity:.12;pointer-events:none}
+.glow-one{width:400px;height:400px;background:var(--accent);left:-160px;top:10%}
+.glow-two{width:360px;height:360px;background:var(--accent-2);right:-140px;bottom:0}
+.section{padding:110px 0;border-top:1px solid var(--line)}
+.two-col{display:grid;grid-template-columns:.8fr 1.2fr;gap:100px}
+.section h2{font-size:clamp(38px,5vw,60px);margin-top:15px}
+.about-copy{color:var(--muted);font-size:16px}
+.about-copy p+p{margin-top:18px}
+.about-stats{display:flex;gap:45px;margin-top:35px}
+.about-stats div{display:flex;flex-direction:column}
+.about-stats strong{font:700 29px "Space Grotesk";color:var(--text)}
+.about-stats small{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.work-section{background:rgba(255,255,255,.015)}
+.section-heading{display:flex;justify-content:space-between;gap:40px;align-items:end;margin-bottom:45px}
+.section-note{max-width:330px;color:var(--muted);font-size:13px}
+.project-card{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+.project-visual{min-height:510px;background:radial-gradient(circle at 50% 30%,rgba(94,234,212,.12),transparent 45%),#0a1727;display:grid;place-items:center;padding:50px}
+.mock-window{width:100%;max-width:470px;border:1px solid rgba(255,255,255,.12);border-radius:15px;overflow:hidden;background:#0d1d31;box-shadow:0 25px 60px rgba(0,0,0,.35);transform:rotate(-2deg)}
+.mock-top{height:34px;background:#12243a;display:flex;align-items:center;gap:6px;padding:0 12px}
+.mock-top span{width:7px;height:7px;border-radius:50%;background:#6b7c91}
+.mock-content{display:grid;grid-template-columns:75px 1fr;min-height:300px}
+.mock-sidebar{background:#0b1727;border-right:1px solid rgba(255,255,255,.07)}
+.mock-main{padding:28px}
+.mock-line{height:9px;width:55%;background:#29405a;border-radius:20px;margin-bottom:13px}
+.mock-line.wide{width:82%}
+.mock-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:28px 0}
+.mock-cards div{height:90px;border-radius:8px;background:linear-gradient(145deg,#1c4560,#153149);border:1px solid rgba(94,234,212,.15)}
+.project-info{padding:52px}
+.project-number{font:700 12px "Space Grotesk";color:var(--accent)}
+.project-info h3{font:700 34px "Space Grotesk";line-height:1.15;margin:10px 0 18px}
+.project-info p{color:var(--muted);font-size:14px}
+.project-info h4{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;margin:26px 0 10px}
+.project-info ul{padding-left:18px;color:var(--muted);font-size:13px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.tags span,.skill-list span{padding:7px 11px;border-radius:999px;background:rgba(94,234,212,.07);border:1px solid rgba(94,234,212,.15);color:#a8f6e9;font-size:11px;font-weight:600}
+.experience-card{margin-top:24px;padding:30px 35px;border:1px solid var(--line);border-radius:18px;background:var(--surface);display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.experience-card h3{font:700 24px "Space Grotesk";margin-top:7px}
+.company{color:var(--accent);font-size:13px}
+.experience-card ul{color:var(--muted);font-size:13px;padding-left:18px}
+.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:45px}
+.skill-group{padding:27px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.skill-group h3{font:600 18px "Space Grotesk";margin-bottom:18px}
+.skill-list{display:flex;flex-wrap:wrap;gap:7px}
+.education-section{background:rgba(255,255,255,.015)}
+.timeline{border-left:1px solid var(--line);padding-left:30px}
+.timeline-item{position:relative;padding-bottom:38px}
+.timeline-item:last-child{padding-bottom:0}
+.timeline-item:before{content:"";position:absolute;left:-36px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--bg)}
+.timeline-item span{font-size:11px;color:var(--accent);font-weight:700;letter-spacing:1px}
+.timeline-item h3{font:600 22px "Space Grotesk";margin:6px 0}
+.timeline-item p{color:var(--muted);font-size:13px}
+.contact-section{background:linear-gradient(135deg,rgba(94,234,212,.05),transparent 40%)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:100px}
+.contact-copy{color:var(--muted);max-width:430px;margin:24px 0}
+.contact-details{display:flex;flex-direction:column;gap:8px;font-size:13px}
+.contact-details a:hover{color:var(--accent)}
+.contact-form{padding:35px;border:1px solid var(--line);border-radius:22px;background:rgba(13,26,43,.8)}
+.contact-form label{display:block;font-size:12px;color:var(--muted);margin-bottom:18px}
+.contact-form input,.contact-form textarea{
+  width:100%;margin-top:7px;border:1px solid var(--line);border-radius:10px;background:#091525;
+  color:var(--text);padding:13px;font:inherit;outline:none;resize:vertical
+}
+.contact-form input:focus,.contact-form textarea:focus{border-color:rgba(94,234,212,.55)}
+.form-message{margin-top:13px;color:var(--accent);font-size:12px}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:11px}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.footer-inner a:hover{color:var(--accent)}
+@media(max-width:850px){
+  .menu-toggle{display:block}
+  .nav-links{display:none;position:absolute;top:76px;left:0;right:0;background:#091525;border-bottom:1px solid var(--line);padding:20px;flex-direction:column;align-items:flex-start}
+  .nav-links.open{display:flex}
+  .hero-grid,.two-col,.contact-grid{grid-template-columns:1fr}
+  .hero{padding-top:120px}
+  .hero-card{height:400px}
+  .two-col{gap:40px}
+  .section-heading{display:block}
+  .section-note{margin-top:18px}
+  .project-card{grid-template-columns:1fr}
+  .project-visual{min-height:350px}
+  .experience-card{grid-template-columns:1fr;gap:20px}
+  .skills-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+  .container{width:min(var(--max),calc(100% - 28px))}
+  .hero h1{font-size:42px}
+  .hero-card{height:340px}
+  .profile-orbit{width:270px;height:270px}
+  .profile-card{width:280px;padding:25px}
+  .chip-a{left:0}.chip-b{right:0}.chip-c{left:2%}
+  .project-visual{padding:25px;min-height:280px}
+  .mock-content{min-height:220px}
+  .project-info{padding:30px}
+  .skills-grid{grid-template-columns:1fr}
+  .about-stats{gap:22px}
+}
